@@ -4,6 +4,15 @@
 
 **目前待答（§1 原文）**：*Belgae、Aquitani、Celtae、Galli* 四張名牌中，哪兩張應放在同一區？哪一張是居民用自己語言說的名字？請指出原文依據。先前的島嶼練習保留作為需要時的暖身。
 
+## 首句語音樣本｜等待網域存取
+
+2026-12-02。指定輸入為「Gallia est omnis dīvīsa in partēs trēs.」。正常與慢速 MP3 均尚未生成，音色、內容、語速及實際發音均待試聽。
+
+- 首選 [OmniVoice 拉丁語權重](https://huggingface.co/coolcoder613/omnivoice-latin-lora-1) 及[作者的試聽服務](https://huggingface.co/spaces/coolcoder613/latin-tts-ov) 均遭本環境的網路代理拒絕（CONNECT 403）。本機未找到兩個指定模型的權重。
+- 備援 [LatinLingo 官方推論說明](https://github.com/Tlousky/classical-latin-tts/tree/a9463511f3fd9abe7c647b49130a911abeda48fd) 可讀。其 Paradee INT8 版本支援 CPU；GitHub 原始碼和 Releases 沒有權重，[模型來源](https://huggingface.co/tlousky/latinlingo-classical-latin-tts)及官方瀏覽器示範站亦被代理拒絕。
+- 已將 `huggingface.co` 和 `coolcoder613-latin-tts-ov.hf.space` 列入受限網路設定草稿，待環境擁有者檢閱並儲存。套用後先重查 OmniVoice，生成同一句的兩個速度，記錄實際模型版本、音色及速度設定，核對檔案與朗讀後交學習者試聽。
+- 發音核對依據為 Bennett《New Latin Grammar》第一部 §§3–6。[發音、音長與重音規則](https://github.com/GITenberg/New-Latin-Grammar_15665/blob/master/15665-0.txt)。檢查 *Gallia* 的雙寫 *ll*、*dīvīsa* 的兩個長 *ī*（重音在 *vī*，*v* 讀作 [w]），以及 *partēs* 與 *trēs* 的長 *ē*。這些是試聽時的判準，尚無音檔可據以判定。
+
 ## 第 1 次閱讀｜凱撒如何描述高盧？
 
 **原文節錄**（《高盧戰記》卷一第 1 章開頭）
