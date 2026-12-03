@@ -1,0 +1,3 @@
+8183029bfaadbf6ec8188bfb166b5dfd3aec775e5fd88780239df7612f04afe1  latin-upstream/weights/kokoro_latin_ft_v3.pt
+5abb01e2403b072bf03d04fde160443e209d7a0dad49a423be15196b9b43c17f  latin-upstream/weights/kokoro_config.json
+e008ba6794025dd1e65c190a6db860bb5b6239d64c56b4b74e00ed76a9e4ea66  grc-upstream/model.safetensors
