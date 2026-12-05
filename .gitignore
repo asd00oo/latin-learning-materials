@@ -1,0 +1,19 @@
+# Local research inputs and outputs. Share reviewed code/config/examples only.
+private/
+runs/
+__pycache__/
+.venv/
+*.wav
+*.pcm
+*.flac
+*.mp3
+*.m4a
+*.ogg
+*.mp4
+*.pt
+*.pth
+*.onnx
+*.safetensors
+run.json
+measurements.json
+run.complete.tmp

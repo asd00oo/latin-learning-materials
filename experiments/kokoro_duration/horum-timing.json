@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "targets": [["saepe", "commeant"], ["quae", "ad"]],
+  "keep_ms": 400,
+  "max_vowel_fraction": 0.20,
+  "max_vowel_ms": 50
+}

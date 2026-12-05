@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "source": "synthetic",
+  "ipa": "kwai ad",
+  "frame_ms": 25,
+  "frames": [2, 2, 2, 10, 4, 33, 5, 2, 3],
+  "tokens": [
+    {"kind":"bos"}, {"word":"quae"}, {"word":"quae"},
+    {"word":"quae","kind":"nucleus"}, {"word":"quae","kind":"diphthong_tail"},
+    {"kind":"join"}, {"word":"ad","kind":"short_vowel"}, {"word":"ad"}, {"kind":"eos"}
+  ]
+}

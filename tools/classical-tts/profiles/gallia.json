@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "status": "ready",
+  "voice": {"name": "checkpoint", "index": 0},
+  "generation": {"speed": 0.91, "seed": 31, "threads": 4, "rms_dbfs": -21, "peak_dbfs": -2},
+  "pronunciation": {"ɡalia": "ɡallia", "ɡaliː": "ɡalliː", "apelantur": "appellantur"},
+  "phrases": [
+    {"rhyme": "eːs", "control_pause_ms": 120, "pause_ms": 275, "stretch": 1.14, "end_semitones": 0.45, "breath_slot": true},
+    {"rhyme": "iː", "control_pause_ms": 120, "pause_ms": 160, "stretch": 1.10, "end_semitones": 0.20, "breath_slot": false},
+    {"rhyme": "ur", "control_pause_ms": 0, "pause_ms": 0, "stretch": 1.17, "end_semitones": -1.25, "breath_slot": false}
+  ]
+}
