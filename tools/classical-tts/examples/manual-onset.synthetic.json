@@ -1,0 +1,16 @@
+{
+  "audio": {
+    "nicole-slow": {
+      "focus": {
+        "mode": "manual_onset_v1",
+        "reviewed": true,
+        "wav_sha256": "ae6b705df0687dc03a4b5729945fdebf5f716ebc180e8a195d888e7ff946c932",
+        "start_sample": 8,
+        "rise_end_sample": 16,
+        "fall_start_sample": 31,
+        "end_sample": 44,
+        "peak_multiplier": 1.25
+      }
+    }
+  }
+}

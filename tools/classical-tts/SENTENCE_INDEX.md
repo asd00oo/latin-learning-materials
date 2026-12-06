@@ -66,3 +66,11 @@ python3 -B "$T/listen_ab.py" "$BASELINE_WAV" "$CANDIDATE_WAV" "$P/listening-focu
 ```
 
 上例的兩個音檔參數請換成實際路徑，輸出使用新目錄。單句檔只含朗讀；要核聽段落轉場，按索引另排相同的氣聲和靜音再對照。`measurements.json` 記錄這次合輯的 B 起點。
+
+### 手工起聲：套用已審核的單句 Hō-
+
+在私人章節 JSON 的 `bg.1.1.s04`，只更新 `audio.nicole-slow.focus`，保留原有音訊設定、氣聲及句後留白。[合成設定範例](examples/manual-onset.synthetic.json)中的雜湊與位置僅適用於測例。請填入已試聽 B **單句原始 WAV** 的完整檔案 SHA-256，以及相對該 WAV 樣本 0 的四個整數位置（包括檔頭原有靜音）。
+
+明選 `mode: "manual_onset_v1"`，設 `reviewed: true`。區間為 `[start_sample,end_sample)`，須符合 `0 ≤ start < rise_end_sample ≤ fall_start_sample < end-1 < WAV 樣本數`。首樣本及 `end-1` 是原增益；以半餘弦在線性振幅域漸升、漸降，兩段長度可不同。從 `rise_end_sample` 到 `fall_start_sample`（兩端含）維持固定倍率，`peak_multiplier: 1.25` 即精確 1.25 倍（約 +1.9382 dB，整數 PCM 最後取整）。任何樣本會達正／負滿刻度即拒絕。既有 `gain_db` 模式仍以 +1.5 dB 為上限。
+
+沿用上節的 `plan` 與 `build`，直接使用已快取的原句；要只做該句，先確認預覽為該項 `focus`、其餘 `reuse`，再 build（不傳 renderer）。合成端到端測試可用 `python3 -B -m unittest discover -s tools/classical-tts -p test_manual_onset.py -v` 重跑。本輪沒有使用私人語音。
