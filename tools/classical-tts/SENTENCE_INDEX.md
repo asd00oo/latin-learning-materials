@@ -45,3 +45,24 @@ python3 -B -m unittest discover -s tools/classical-tts -p test_focus_transition.
 ```
 
 本輪選用人工樣本區間。未來若 Dot 提供已核對的音素區間與模型時基，可在既有 `prosody_ab.py` 的 `F0Ntrain` 輸出到 decoder 之間，透過該次模型對齊換算 F0 幀，再單獨測試有聲區的平滑半音變化。輸出 WAV 經裁切，樣本索引須先核對裁切偏移。當前設定只改增益，未改 F0。
+
+### Dot 手邊已有單句原音時
+
+沿用私人 store 的原句，或先依前面的 `--from-wavs` 步驟匯入。準備同一版的兩份章節 JSON：`baseline.json` 與 `marked.json`。只在後者的指定句、指定版本增加已審核的 `focus`，氣聲與留白設成相同值。
+
+```sh
+# T 為 tools/classical-tts 的絕對路徑；P 為私人目錄。
+python3 -B "$T/sentence_index.py" build "$P/baseline.json" "$P/store"
+python3 -B "$T/sentence_index.py" plan  "$P/marked.json"   "$P/store"
+python3 -B "$T/sentence_index.py" build "$P/marked.json"   "$P/store"
+```
+
+預覽中目標句應為 `focus`，其餘為 `reuse`。若見 `render+focus`，先核對原 WAV 所在的 store 和音訊設定。這三行沒有傳入 renderer；缺原音時會中止。兩次 build 分別回傳原版與候選版的索引路徑。
+
+若只想聽同一句的焦點差異，在兩份索引的同一條 `tracks[版本].clips` 中，以 `sentence_id` 找到句子（*Horum … gerunt* 為 `bg.1.1.s04`），將各自的 `path` 接到 store 路徑，交給既有工具：
+
+```sh
+python3 -B "$T/listen_ab.py" "$BASELINE_WAV" "$CANDIDATE_WAV" "$P/listening-focus" --gap-ms 600
+```
+
+上例的兩個音檔參數請換成實際路徑，輸出使用新目錄。單句檔只含朗讀；要核聽段落轉場，按索引另排相同的氣聲和靜音再對照。`measurements.json` 記錄這次合輯的 B 起點。

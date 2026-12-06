@@ -28,3 +28,5 @@ python3 -B test_duration_trial.py --demo
 2026-12-06｜獨立分支 `codex/bg11-sentence-index` 從 `4afe147` 接續。[句級索引手冊與重跑命令](../../tools/classical-tts/SENTENCE_INDEX.md)。三句兩版的微型 PCM 測試已完成，僅慢版第二句重跑，譯註變更零重跑。真實單句 WAV、Nicole 與聽感由 Dot 接手。
 
 2026-12-06｜獨立分支 `codex/bg11-focus-transition`，基準 `047b73a`。已以短合成 PCM 驗證人工樣本焦點、獨立氣聲與句後留白。[設定範例和重跑方式](../../tools/classical-tts/SENTENCE_INDEX.md#人工焦點與段落轉場可選)。Dot 接手時提供經審核的私有單句 WAV 雜湊與樣本範圍；真 Nicole 自動渲染與聽感未驗證。開工額度由 Dot 實查為五小時 68%、每週 58%，本輪只做合成測試。
+
+2026-12-06｜已用 `beb8109` 的命令列從匯入兩個 24 kHz 測試音、預覽、套用標記一路驗證到組合 A/B。測例第一句 `focus`、第二句 `reuse`，既有 store 未呼叫 renderer。A、B 同用 60 ms 測試音作轉場標記、120 ms 留白；第二句均從 0.930 秒起。只有第一句 [0.150, 0.600) 秒內的 PCM 有變化，重建索引相同。A/B 合輯長 3.360 秒，B 起點 1.980 秒，完整回讀、零滿刻度樣本。本次使用測試音，無 Nicole 語音或呼吸聽感結論。[Dot 使用現成單句 WAV 的命令](../../tools/classical-tts/SENTENCE_INDEX.md#dot-手邊已有單句原音時)。
