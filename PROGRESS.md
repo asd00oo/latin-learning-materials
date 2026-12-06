@@ -10,6 +10,8 @@
 
 Dot 與 Codex 的[共用操作手冊](tools/classical-tts/HANDOFF.md)已接續既有 Kokoro 分支；本輪離線工具測試與學習表現分開記錄。
 
+2026-12-06｜[1.1 句級索引與單句重跑](tools/classical-tts/SENTENCE_INDEX.md)已用小型合成 WAV 驗證，真實音訊接軌留給 Dot。
+
 ## 首句語音樣本｜等待網域存取
 
 2026-12-02。指定輸入為「Gallia est omnis dīvīsa in partēs trēs.」。正常與慢速 MP3 均尚未生成，音色、內容、語速及實際發音均待試聽。

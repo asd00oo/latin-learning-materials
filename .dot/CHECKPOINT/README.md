@@ -24,3 +24,5 @@ python3 -B test_duration_trial.py --demo
 4. 逐檔記錄完整解碼結果、時長、整體響度（LUFS-I）、峰值及滿刻度樣本數；保留量測前的音量。對兩詞組人工核對詞位，記錄低能量量測的視窗、門檻與實際起訖；另核聽呼吸及 *bellum gerunt* 句尾。當前這些欄位全為**未量測**。自然度與發音仍需試聽，不從能量或模型幀數推定。
 
 **跨工作區驗證回條**（Codex，2026-12-05）：從 GitHub 的 `codex/shared-latin-tts` 各自 clone 到兩個空目錄，兩份程式版本都是 `a91d3c0`。14 項測試通過。從 checkout 外的工作目錄讀取同一份設定，兩個實例的計畫、原始 trace 報告、改參數後的報告逐一相同。只把 `max_vowel_ms` 改成 0，合成測例的 `trial_frames[5]` 在兩邊都由 31 變成 33。兩份 checkout 的 Git 狀態仍乾淨。此回條驗證另一個工作區可重跑；Dot 帳號端的實際回報及私人素材重現待補。開工與完工均未能讀出即時額度，由 Dot 監看提醒，本輪僅做小型測試。
+
+2026-12-06｜獨立分支 `codex/bg11-sentence-index` 從 `4afe147` 接續。[句級索引手冊與重跑命令](../../tools/classical-tts/SENTENCE_INDEX.md)。三句兩版的微型 PCM 測試已完成，僅慢版第二句重跑，譯註變更零重跑。真實單句 WAV、Nicole 與聽感由 Dot 接手。

@@ -1,0 +1,156 @@
+{
+  "chapter_id": "bg.1.1",
+  "sentences": [
+    {
+      "id": "bg.1.1.s01",
+      "latin": "Gallia est omnis divisa in partes tres, quarum unam incolunt Belgae, aliam Aquitani, tertiam qui ipsorum lingua Celtae, nostra Galli appellantur.",
+      "note_zh_Hant": null,
+      "paragraph_id": "bg.1.1.p01",
+      "translation_zh_Hant": null
+    },
+    {
+      "id": "bg.1.1.s02",
+      "latin": "Hi omnes lingua, institutis, legibus inter se differunt.",
+      "note_zh_Hant": null,
+      "paragraph_id": "bg.1.1.p01",
+      "translation_zh_Hant": null
+    },
+    {
+      "id": "bg.1.1.s03",
+      "latin": "Gallos ab Aquitanis Garumna flumen, a Belgis Matrona et Sequana dividit.",
+      "note_zh_Hant": null,
+      "paragraph_id": "bg.1.1.p01",
+      "translation_zh_Hant": null
+    }
+  ],
+  "tracks": {
+    "nicole-normal": {
+      "clips": [
+        {
+          "audio_key": "f52b6f81c7f216638f53869b59276ad0a29f7770d8ac89b21cf3843f799efc74",
+          "end_s": 0.1,
+          "end_sample": 800,
+          "file_sha256": {},
+          "path": "objects/f52b6f81c7f216638f53869b59276ad0a29f7770d8ac89b21cf3843f799efc74/clip.wav",
+          "pause_after_samples": 0,
+          "sample_rate": 8000,
+          "samples": 800,
+          "sentence_id": "bg.1.1.s01",
+          "settings": {
+            "recipe": "synthetic-pcm-test-v1",
+            "speed": 1.0,
+            "voice": "af_nicole"
+          },
+          "start_s": 0.0,
+          "start_sample": 0,
+          "wav_sha256": "c8b67fa342a3ad5176081c7e0171b216ec3e7e34e9a44dd51d887a5253c31f5c"
+        },
+        {
+          "audio_key": "26039345a9e405daa12775834db60a5073793f95b7a34a55f0a83fdaed124b40",
+          "end_s": 0.2,
+          "end_sample": 1600,
+          "file_sha256": {},
+          "path": "objects/26039345a9e405daa12775834db60a5073793f95b7a34a55f0a83fdaed124b40/clip.wav",
+          "pause_after_samples": 136,
+          "sample_rate": 8000,
+          "samples": 800,
+          "sentence_id": "bg.1.1.s02",
+          "settings": {
+            "recipe": "synthetic-pcm-test-v1",
+            "speed": 1.0,
+            "voice": "af_nicole"
+          },
+          "start_s": 0.1,
+          "start_sample": 800,
+          "wav_sha256": "d4cae65b83a9305b1da9d5c2936d5fe00b432c1d530f521e02fc0625e2038c95"
+        },
+        {
+          "audio_key": "c009bee70764f8a2adf73f73c2ddc5e1b4c0c836ae2f94d3f616749773abddbc",
+          "end_s": 0.317,
+          "end_sample": 2536,
+          "file_sha256": {},
+          "path": "objects/c009bee70764f8a2adf73f73c2ddc5e1b4c0c836ae2f94d3f616749773abddbc/clip.wav",
+          "pause_after_samples": 0,
+          "sample_rate": 8000,
+          "samples": 800,
+          "sentence_id": "bg.1.1.s03",
+          "settings": {
+            "recipe": "synthetic-pcm-test-v1",
+            "speed": 1.0,
+            "voice": "af_nicole"
+          },
+          "start_s": 0.217,
+          "start_sample": 1736,
+          "wav_sha256": "712d54ac1912fc7d92f5d46d55885ce054c362b013bc033463d90861891c0e25"
+        }
+      ],
+      "sample_rate": 8000,
+      "total_samples": 2536
+    },
+    "nicole-slow": {
+      "clips": [
+        {
+          "audio_key": "84f51a23c4062c6e8d8b50b9e207735260d3c555a220fa3376035034da63aa5f",
+          "end_s": 0.1,
+          "end_sample": 800,
+          "file_sha256": {},
+          "path": "objects/84f51a23c4062c6e8d8b50b9e207735260d3c555a220fa3376035034da63aa5f/clip.wav",
+          "pause_after_samples": 0,
+          "sample_rate": 8000,
+          "samples": 800,
+          "sentence_id": "bg.1.1.s01",
+          "settings": {
+            "recipe": "synthetic-pcm-test-v1",
+            "speed": 0.82,
+            "voice": "af_nicole"
+          },
+          "start_s": 0.0,
+          "start_sample": 0,
+          "wav_sha256": "d25d7f716227e52eb188d8f0236ed51d5b89bd699272700b7cefb0ea06ae8573"
+        },
+        {
+          "audio_key": "0ccf1599682a6d4966543497f5db90cca4fd7cba3654ac8fded84f1211efc115",
+          "end_s": 0.25,
+          "end_sample": 2000,
+          "file_sha256": {},
+          "path": "objects/0ccf1599682a6d4966543497f5db90cca4fd7cba3654ac8fded84f1211efc115/clip.wav",
+          "pause_after_samples": 136,
+          "sample_rate": 8000,
+          "samples": 1200,
+          "sentence_id": "bg.1.1.s02",
+          "settings": {
+            "fixture_samples": 1200,
+            "recipe": "synthetic-pcm-test-v1",
+            "speed": 0.82,
+            "voice": "af_nicole"
+          },
+          "start_s": 0.1,
+          "start_sample": 800,
+          "wav_sha256": "12b7f6c8b41f68ab5b00a434a1b51433651b4a3448a1f08210a19124fd33f37d"
+        },
+        {
+          "audio_key": "e82af913cd30f506be96a8e420b3184483d492ceeb73a32ab0880d75921da608",
+          "end_s": 0.367,
+          "end_sample": 2936,
+          "file_sha256": {},
+          "path": "objects/e82af913cd30f506be96a8e420b3184483d492ceeb73a32ab0880d75921da608/clip.wav",
+          "pause_after_samples": 0,
+          "sample_rate": 8000,
+          "samples": 800,
+          "sentence_id": "bg.1.1.s03",
+          "settings": {
+            "recipe": "synthetic-pcm-test-v1",
+            "speed": 0.82,
+            "voice": "af_nicole"
+          },
+          "start_s": 0.267,
+          "start_sample": 2136,
+          "wav_sha256": "0bec872cbf13565aeaf1976552905f93165106b029254ced64018cb3e0339640"
+        }
+      ],
+      "sample_rate": 8000,
+      "total_samples": 2936
+    }
+  },
+  "version": 1
+}

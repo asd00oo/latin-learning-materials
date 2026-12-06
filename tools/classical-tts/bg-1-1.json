@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "chapter_id": "bg.1.1",
+  "variants": {
+    "nicole-slow": {
+      "voice": "af_nicole",
+      "speed": 0.82,
+      "recipe": "example-unrendered-v1"
+    },
+    "nicole-normal": {
+      "voice": "af_nicole",
+      "speed": 1.0,
+      "recipe": "example-unrendered-v1"
+    }
+  },
+  "sentences": [
+    {
+      "id": "bg.1.1.s01",
+      "paragraph_id": "bg.1.1.p01",
+      "latin": "Gallia est omnis divisa in partes tres, quarum unam incolunt Belgae, aliam Aquitani, tertiam qui ipsorum lingua Celtae, nostra Galli appellantur.",
+      "translation_zh_Hant": null,
+      "note_zh_Hant": null,
+      "pause_after_ms": 0
+    },
+    {
+      "id": "bg.1.1.s02",
+      "paragraph_id": "bg.1.1.p01",
+      "latin": "Hi omnes lingua, institutis, legibus inter se differunt.",
+      "translation_zh_Hant": null,
+      "note_zh_Hant": null,
+      "pause_after_ms": 0
+    },
+    {
+      "id": "bg.1.1.s03",
+      "paragraph_id": "bg.1.1.p01",
+      "latin": "Gallos ab Aquitanis Garumna flumen, a Belgis Matrona et Sequana dividit.",
+      "translation_zh_Hant": null,
+      "note_zh_Hant": null,
+      "pause_after_ms": 0
+    },
+    {
+      "id": "bg.1.1.s04",
+      "paragraph_id": "bg.1.1.p02",
+      "latin": "Horum omnium fortissimi sunt Belgae, propterea quod a cultu atque humanitate provinciae longissime absunt, minimeque ad eos mercatores saepe commeant atque ea quae ad effeminandos animos pertinent important, proximique sunt Germanis, qui trans Rhenum incolunt, quibuscum continenter bellum gerunt.",
+      "translation_zh_Hant": null,
+      "note_zh_Hant": null,
+      "pause_after_ms": 0
+    },
+    {
+      "id": "bg.1.1.s05",
+      "paragraph_id": "bg.1.1.p02",
+      "latin": "Qua de causa Helvetii quoque reliquos Gallos virtute praecedunt, quod fere cotidianis proeliis cum Germanis contendunt, cum aut suis finibus eos prohibent aut ipsi in eorum finibus bellum gerunt.",
+      "translation_zh_Hant": null,
+      "note_zh_Hant": null,
+      "pause_after_ms": 0
+    },
+    {
+      "id": "bg.1.1.s06",
+      "paragraph_id": "bg.1.1.p03",
+      "latin": "Eorum una pars, quam Gallos obtinere dictum est, initium capit a flumine Rhodano, continetur Garumna flumine, Oceano, finibus Belgarum, attingit etiam ab Sequanis et Helvetiis flumen Rhenum, vergit ad septentriones.",
+      "translation_zh_Hant": null,
+      "note_zh_Hant": null,
+      "pause_after_ms": 0
+    },
+    {
+      "id": "bg.1.1.s07",
+      "paragraph_id": "bg.1.1.p03",
+      "latin": "Belgae ab extremis Galliae finibus oriuntur, pertinent ad inferiorem partem fluminis Rheni, spectant in septentrionem et orientem solem.",
+      "translation_zh_Hant": null,
+      "note_zh_Hant": null,
+      "pause_after_ms": 0
+    },
+    {
+      "id": "bg.1.1.s08",
+      "paragraph_id": "bg.1.1.p03",
+      "latin": "Aquitania a Garumna flumine ad Pyrenaeos montes et eam partem Oceani quae est ad Hispaniam pertinet; spectat inter occasum solis et septentriones.",
+      "translation_zh_Hant": null,
+      "note_zh_Hant": null,
+      "pause_after_ms": 0
+    }
+  ]
+}

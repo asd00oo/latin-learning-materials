@@ -54,3 +54,5 @@ python3 -B "$T/listen_ab.py" "$P/reference-B.wav" "$P/runs/trial/latin-phrasing-
 ## 交班紀錄
 
 開工與完工核對共享 5 小時額度。15% 起停止新批次並收尾，5% 為硬下限；本輪由 Dot 監看提醒。其他 Session 未見即時數字時，記為未知。Dot 在[接手點](../../.dot/CHECKPOINT/README.md)記錄驗證到「計畫／trace／實際渲染／試聽」哪一步、使用版本與下一項；程式及合成測例可上指定分支，私人輸出放在 Git 之外。
+
+《高盧戰記》1.1 的[句級索引與單句重跑](SENTENCE_INDEX.md)以已解碼單句 WAV 接入。修改譯註或重新排序可直接重建索引。
