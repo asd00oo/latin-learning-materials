@@ -27,3 +27,21 @@ python3 -B "$T/sentence_index.py" build "$P/chapter.json" "$P/store" --renderer 
 本工具沿用 `listen_ab.Audio.read` 與既有 SHA-256 工具。外部入口是本地執行檔，stdin 收到一個與 plan 相同的工作 JSON（無 action），第一個參數是全新的輸出 WAV 路徑；成功應寫完並以 0 結束。可包接既有的 `prosody_ab.py` 或 Dot 的私人流程。請用同一聲線版本的原始聲檔，並區分已嵌入音檔的停頓與索引額外排入的句後停頓。
 
 **時間與快取**。每條 track 有自己的取樣率和依序排列的 clips。起訖是解碼 PCM 的半開區間 `[start_sample,end_sample)`，秒數等於樣本位置除以該軌取樣率。`pause_after_ms` 是播放排程用的外部靜音，換算成最接近的整數樣本；變更它只調整索引。索引描述串接順序，不寫合輯。每條軌接受相同取樣率的單聲道整數 PCM WAV（16/24/32 位元）。譯註、段落歸屬與句序不進入音訊 key。快取以版本／句 ID、拉丁文、有效音訊設定及檔案雜湊識別，會校驗既有 WAV。所有句子齊備後才產生不可變索引快照；缺檔中斷可沿用先前已驗證的句檔。音色、發音及 Nicole 私人接軌由 Dot 驗收。
+
+## 人工焦點與段落轉場（可選）
+
+將[合成測例的欄位](examples/focus-transition.synthetic.json)合入單一句子的 JSON。例如只標記 `sentences[i].audio["nicole-slow"].focus`，其他句子、音色與語速維持原鍵。三個控制分別為：
+
+| 控制 | Dot 提供的資料 | 效果 |
+| --- | --- | --- |
+| 句內焦點 `audio.<版本>.focus` | Dot 聽過並核對的**單句原始 WAV 完整檔案 SHA-256**（可取自原索引 `wav_sha256`）、`reviewed: true`、相對該 WAV 樣本 0 的半開區間 `[start_sample,end_sample)`、`gain_db`、`ramp_samples` | 保留語速、樣本數與區間外 PCM；兩側用半餘弦在 dB 域漸入、漸出，端點增益為 0 dB。增益限 (0, +1.5] dB，每側至少 5 ms、至少兩樣本，區間須容得下雙側漸變。拒絕過期雜湊、越界及任一輸出樣本達正／負滿刻度。這是取樣峰值檢查。|
+| 句後留白 `pause_after_ms` | 原有的整數毫秒欄位 | 索引排程靜音，所有版本沿用；不改語音檔。 |
+| 另置氣聲 `breath_after.<版本>` | 私人授權 WAV 路徑，相對於章節 JSON；省略或 null 即關閉 | 複製為獨立音訊物件，寫入該句的 `breath_after` 事件。順序是朗讀 → 氣聲 → 完整留白 → 下句；氣聲另計時長。要求單聲道整數 PCM、與該軌同取樣率且未達滿刻度。 |
+
+用上節相同的 `sentence_index.py plan/build` 命令。原句已在 store 時，預覽動作 `focus` 直接從原檔另存修訂版；缺原句時，`render+focus` 先用原本的 renderer 與 `base_key` 取得乾聲（從 inbox 匯入時使用 `<base_key>.wav`），再做一次焦點處理。不要把已加增益的檔案當原檔。未標記時可逐位元沿用舊 WAV 與舊索引；消費端需依事件排放氣聲。範例的雜湊及位置只屬於測例；尚無私人 Nicole 驗收資料。
+
+```sh
+python3 -B -m unittest discover -s tools/classical-tts -p test_focus_transition.py -v
+```
+
+本輪選用人工樣本區間。未來若 Dot 提供已核對的音素區間與模型時基，可在既有 `prosody_ab.py` 的 `F0Ntrain` 輸出到 decoder 之間，透過該次模型對齊換算 F0 幀，再單獨測試有聲區的平滑半音變化。輸出 WAV 經裁切，樣本索引須先核對裁切偏移。當前設定只改增益，未改 F0。

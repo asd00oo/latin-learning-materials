@@ -10,6 +10,7 @@ import subprocess
 import tempfile
 import wave
 
+from focus_gain import validate as validate_focus, write_focused
 from listen_ab import Audio
 from research_profile import sha256
 
@@ -45,6 +46,9 @@ def jobs(manifest, base):
         overrides = sentence.get("audio", {})
         if overrides.keys() - manifest["variants"].keys():
             raise ValueError(f"{sid}: unknown variant in audio overrides")
+        breaths = sentence.get("breath_after", {})
+        if not isinstance(breaths, dict) or breaths.keys() - manifest["variants"].keys():
+            raise ValueError(f"{sid}: invalid breath_after variants")
         for variant, defaults in manifest["variants"].items():
             override = overrides.get(variant, {})
             settings = {**defaults, **override}
@@ -61,9 +65,16 @@ def jobs(manifest, base):
                 if path not in file_hashes:
                     file_hashes[path] = sha256(path)
                 files[role], hashes[role] = str(path), file_hashes[path]
+            focus = settings.pop("focus", None)
             request = {"version": 1, "chapter_id": chapter, "sentence_id": sid, "variant": variant,
                        "latin": sentence["latin"], "settings": settings, "file_sha256": hashes}
-            yield sentence, {**request, "key": digest(request), "files": files}
+            base_key = digest(request)
+            job = {**request, "key": base_key, "files": files}
+            if focus is not None:
+                validate_focus(focus)
+                job.update(focus=focus, base_key=base_key,
+                           key=digest({"focus_v1": focus, "base_key": base_key}))
+            yield sentence, job
 
 
 def inspect_wav(path):
@@ -103,19 +114,57 @@ def materialize(store, job, produce):
     return receipt
 
 
+def focus_or_render(store, job, produce):
+    if "focus" not in job:
+        return materialize(store, job, produce)
+    base = {k: v for k, v in job.items() if k not in ("focus", "base_key")}
+    base["key"] = job["base_key"]
+    if lookup(store, base["key"]) is None:
+        materialize(store, base, produce)
+    source = store / "objects" / base["key"] / "clip.wav"
+    return materialize(store, job, lambda _, out: write_focused(source, out, job["focus"]))
+
+
+def breath_event(store, path, rate, start):
+    # A separately scheduled asset has no effect on the speech key or the silent gap.
+    signature = sha256(path)
+    key = digest({"breath_wav_v1": signature})
+    def import_breath(_, out):
+        shutil.copyfile(path, out)
+        clip = Audio.read(out)
+        if sha256(out) != signature or clip.rate != rate or clip.stats()["full_scale_samples"]:
+            raise ValueError("breath asset changed, sample rate differs, or PCM reaches full scale")
+    info = lookup(store, key) or materialize(store, {"key": key}, import_breath)
+    if info["sample_rate"] != rate:
+        raise ValueError("breath and track sample rates differ")
+    return {**info, "path": f"objects/{key}/clip.wav", "start_sample": start,
+            "end_sample": start + info["samples"]}
+
+
 def process(manifest_path, store, produce=None):
     manifest = json.loads(manifest_path.read_text(encoding="utf8"))
     queue = list(jobs(manifest, manifest_path.parent))
     if produce is None:
-        return {"version": 1, "jobs": [{**job, "action": "reuse" if lookup(store, job["key"])
-                                        else "render"} for _, job in queue]}
+        planned = []
+        for sentence, job in queue:
+            action = "render"
+            if lookup(store, job["key"]):
+                action = "reuse"
+            elif "focus" in job:
+                action = "focus" if lookup(store, job["base_key"]) else "render+focus"
+            item = {**job, "action": action}
+            breath = sentence.get("breath_after", {}).get(job["variant"])
+            if breath is not None:
+                item["transition"] = {"breath_after": breath, "pause_after_ms": sentence.get("pause_after_ms", 0)}
+            planned.append(item)
+        return {"version": 1, "jobs": planned}
     index = {"version": 1, "chapter_id": manifest["chapter_id"],
              "sentences": [{k: s[k] for k in ("id", "paragraph_id", "latin", "translation_zh_Hant",
                                               "note_zh_Hant")} for s in manifest["sentences"]],
              "tracks": {name: {"clips": []} for name in manifest["variants"]}}
     for sentence, job in queue:
         key = job["key"]
-        receipt = lookup(store, key) or materialize(store, job, produce)
+        receipt = lookup(store, key) or focus_or_render(store, job, produce)
         rate = receipt["sample_rate"]
         track = index["tracks"][job["variant"]]
         if rate != track.setdefault("sample_rate", rate):
@@ -128,6 +177,14 @@ def process(manifest_path, store, produce=None):
                                "path": f"objects/{key}/clip.wav", **receipt,
                                "start_sample": start, "end_sample": end,
                                "start_s": start/rate, "end_s": end/rate, "pause_after_samples": gap})
+        clip = track["clips"][-1]
+        if "focus" in job:
+            clip.update(focus=job["focus"], base_audio_key=job["base_key"])
+        breath = sentence.get("breath_after", {}).get(job["variant"])
+        if breath is not None:
+            event = breath_event(store, manifest_path.parent / breath, rate, end)
+            clip["breath_after"] = event
+            end = event["end_sample"]
         track["total_samples"] = end + gap
     # Publish a complete immutable snapshot alongside the objects it references.
     target = store / ("index-" + digest(index) + ".json")

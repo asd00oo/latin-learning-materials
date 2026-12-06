@@ -1,0 +1,18 @@
+{
+  "audio": {
+    "nicole-slow": {
+      "focus": {
+        "reviewed": true,
+        "wav_sha256": "5c45543a05a30096abf1478c7bd942dfab646d124e3d7725fbe554b44426339c",
+        "start_sample": 10,
+        "end_sample": 40,
+        "ramp_samples": 5,
+        "gain_db": 1.0
+      }
+    }
+  },
+  "pause_after_ms": 17,
+  "breath_after": {
+    "nicole-slow": "private/breath.wav"
+  }
+}

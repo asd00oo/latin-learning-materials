@@ -26,3 +26,5 @@ python3 -B test_duration_trial.py --demo
 **跨工作區驗證回條**（Codex，2026-12-05）：從 GitHub 的 `codex/shared-latin-tts` 各自 clone 到兩個空目錄，兩份程式版本都是 `a91d3c0`。14 項測試通過。從 checkout 外的工作目錄讀取同一份設定，兩個實例的計畫、原始 trace 報告、改參數後的報告逐一相同。只把 `max_vowel_ms` 改成 0，合成測例的 `trial_frames[5]` 在兩邊都由 31 變成 33。兩份 checkout 的 Git 狀態仍乾淨。此回條驗證另一個工作區可重跑；Dot 帳號端的實際回報及私人素材重現待補。開工與完工均未能讀出即時額度，由 Dot 監看提醒，本輪僅做小型測試。
 
 2026-12-06｜獨立分支 `codex/bg11-sentence-index` 從 `4afe147` 接續。[句級索引手冊與重跑命令](../../tools/classical-tts/SENTENCE_INDEX.md)。三句兩版的微型 PCM 測試已完成，僅慢版第二句重跑，譯註變更零重跑。真實單句 WAV、Nicole 與聽感由 Dot 接手。
+
+2026-12-06｜獨立分支 `codex/bg11-focus-transition`，基準 `047b73a`。已以短合成 PCM 驗證人工樣本焦點、獨立氣聲與句後留白。[設定範例和重跑方式](../../tools/classical-tts/SENTENCE_INDEX.md#人工焦點與段落轉場可選)。Dot 接手時提供經審核的私有單句 WAV 雜湊與樣本範圍；真 Nicole 自動渲染與聽感未驗證。開工額度由 Dot 實查為五小時 68%、每週 58%，本輪只做合成測試。
