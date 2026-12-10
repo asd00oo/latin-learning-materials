@@ -1,0 +1,8 @@
+/out/
+/latin-upstream/
+/grc-upstream/
+/.venv/
+/__pycache__/
+*.wav
+*.mp3
+*.mp4
